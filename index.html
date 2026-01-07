@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCI Climate Risk & Resilience Index - Technical Methodology</title>
+    <style>
+        :root {
+            --primary: #1B4F72;
+            --secondary: #2E86AB;
+            --accent: #27AE60;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --text: #333333;
+            --heat-red: #E74C3C;
+            --flood-blue: #3498DB;
+            --coastal-teal: #1ABC9C;
+            --drought-yellow: #F39C12;
+            --hurricane-purple: #9B59B6;
+            --fire-orange: #E67E22;
+            --datacenter-blue: #2980B9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 40px;
+        }
+
+        /* Header Styles */
+        .doc-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .doc-header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .doc-header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .doc-header .company {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .doc-header .tagline {
+            font-size: 1em;
+            opacity: 0.8;
+        }
+
+        .doc-header .version {
+            margin-top: 20px;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        /* Navigation */
+        .toc {
+            background: var(--light);
+            padding: 30px 40px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .toc h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .toc-section {
+            margin-bottom: 15px;
+        }
+
+        .toc-section-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .toc-items {
+            padding-left: 20px;
+        }
+
+        .toc-items a {
+            color: var(--secondary);
+            text-decoration: none;
+            display: block;
+            padding: 3px 0;
+            transition: color 0.2s;
+        }
+
+        .toc-items a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 50px;
+            padding-top: 20px;
+        }
+
+        h1.part-title {
+            color: var(--primary);
+            font-size: 2em;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.6em;
+            margin: 30px 0 20px;
+        }
+
+        h3 {
+            color: var(--dark);
+            font-size: 1.3em;
+            margin: 25px 0 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: var(--light);
+            padding: 15px 25px;
+            border-radius: 6px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .formula-box.small {
+            font-size: 0.95em;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Colored table headers for perils */
+        .table-heat th { background: var(--heat-red); }
+        .table-flood th { background: var(--flood-blue); }
+        .table-coastal th { background: var(--coastal-teal); }
+        .table-drought th { background: var(--drought-yellow); color: var(--dark); }
+        .table-hurricane th { background: var(--hurricane-purple); }
+        .table-fire th { background: var(--fire-orange); }
+        .table-datacenter th { background: var(--datacenter-blue); }
+        .table-accent th { background: var(--accent); }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .bullet-list {
+            list-style-type: disc;
+        }
+
+        .num-list {
+            list-style-type: decimal;
+        }
+
+        /* Emphasis */
+        .bold {
+            font-weight: 700;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        /* Key metrics */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .metric-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .metric-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Callout boxes */
+        .callout {
+            background: #e8f4f8;
+            border-left: 4px solid var(--secondary);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout.warning {
+            background: #fff3cd;
+            border-left-color: var(--drought-yellow);
+        }
+
+        .callout.success {
+            background: #d4edda;
+            border-left-color: var(--accent);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* Example box */
+        .example-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .example-box h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Citations */
+        .citation {
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            padding-left: 20px;
+            text-indent: -20px;
+        }
+
+        .citation em {
+            font-style: italic;
+        }
+
+        /* Footer */
+        .doc-footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .doc-footer h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .doc-footer p {
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px 20px;
+            }
+
+            .doc-header {
+                padding: 40px 20px;
+            }
+
+            .doc-header h1 {
+                font-size: 2em;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+
+            .formula-box {
+                font-size: 0.9em;
+                padding: 12px 15px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .doc-header {
+                background: var(--primary) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .toc {
+                page-break-after: always;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="doc-header">
+        <h1>Climate Risk & Resilience Index</h1>
+        <p class="subtitle">Technical Methodology Documentation</p>
+        <p class="company">Applied Science Innovations (ASCI)</p>
+        <p class="tagline">Geospatial Intelligence & Climate Analytics Platform</p>
+        <p class="version">Version 2.0 | December 2025</p>
+    </header>
+
+    <div class="container">
+        <!-- Table of Contents -->
+        <nav class="toc" id="toc">
+            <h2>Table of Contents</h2>
+            
+            <div class="toc-section">
+                <div class="toc-section-title">Part A: Climate Risk and Resilience Index Methodology</div>
+                <div class="toc-items">
+                    <a href="#part-a-1">1. Resilience-Adjusted Risk Framework</a>
+                    <a href="#part-a-2">2. Peril-Specific Risk Framework</a>
+                    <a href="#part-a-3">3. Global Adaptation Layer</a>
+                    <a href="#part-a-4">4. Indexing Methodology</a>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-section-title">Part B: Data Sources</div>
+                <div class="toc-items">
+                    <a href="#part-b-1">1. Database Factsheet</a>
+                    <a href="#part-b-2">2. Data Quality Criteria</a>
+                    <a href="#part-b-3">3. Risk Datasets</a>
+                    <a href="#part-b-4">4. Resilience Datasets</a>
+                    <a href="#part-b-5">5. Scenario Coverage</a>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-section-title">Part C: Measuring Asset Resilience</div>
+                <div class="toc-items">
+                    <a href="#part-c-1">1. The Adaptation Gap Concept</a>
+                    <a href="#part-c-2">2. Resilience Score Calculation</a>
+                    <a href="#part-c-3">3. Practical Applications</a>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-section-title">Part D: Asset-Specific Vulnerability Framework</div>
+                <div class="toc-items">
+                    <a href="#part-d-1">1. Two-Layer Architecture</a>
+                    <a href="#part-d-2">2. Sensitivity Coefficients</a>
+                    <a href="#part-d-3">3. Case Study: Data Centre Climate Risk Analysis</a>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-section-title">Part E: Financial Impact Analysis</div>
+                <div class="toc-items">
+                    <a href="#part-e-1">1. Insurance Premium Impact</a>
+                    <a href="#part-e-2">2. Insurability Risk</a>
+                    <a href="#part-e-3">3. Utility Demand Impact</a>
+                    <a href="#part-e-4">4. Maintenance Cost Increase</a>
+                    <a href="#part-e-5">5. Operational Downtime</a>
+                    <a href="#part-e-6">6. Operational Efficiency & Workforce Productivity</a>
+                    <a href="#part-e-7">7. Retrofit Recommendation (CapEx)</a>
+                    <a href="#part-e-8">8. Climate Discount Rate</a>
+                    <a href="#part-e-9">9. Average Annual Loss & Climate-Adjusted Valuation</a>
+                </div>
+            </div>
+
+            <div class="toc-section">
+                <div class="toc-section-title"><a href="#citations">Citations & References</a></div>
+            </div>
+        </nav>
+
+        <!-- PART A -->
+        <section class="section" id="part-a">
+            <h1 class="part-title">Part A: Climate Risk and Resilience Index Methodology</h1>
+
+            <div id="part-a-1">
+                <h2>1. Resilience-Adjusted Risk Framework</h2>
+                
+                <h3>1.1 Introduction</h3>
+                <p>Climate change poses multifaceted risks to locations around the globe, impacting economies, ecosystems, and communities. Traditionally, climate risk assessments have focused purely on physical risks such as heat stress, drought, flooding, and other natural hazards. While these assessments shed light on changes in climate patterns, they overlook the role of human adaptations in influencing the actual impact of hazard risk.</p>
+                
+                <p>To address this gap, ASCI has developed a proprietary <strong>"Resilience-Adjusted Risk"</strong> methodology that first computes standard physical climate risk, before applying an offset coefficient to each risk based on the hazard-specific local adaptation measures that are in place. This approach recognizes that while physical risks significantly contribute to overall climate risk, the ability of locations, communities, and infrastructure to adapt can significantly alter the risk landscape.</p>
+                
+                <p>It also allows users to model adaptation gaps in a location to develop data-driven adaptation strategies.</p>
+
+                <h3>1.2 The Mathematical Framework</h3>
+                <p>Drawing from risk engineering practices for each risk category, we assign a damage function that maps the intensity (I) of the exposure to the Mean Damage Ratio (MDR). The resulting MDR represents the estimated damage on an exposed asset or location given a certain climate hazard.</p>
+                
+                <p><strong>Standard Physical Risk Impact:</strong></p>
+                <div class="formula-box">Physical Risk Impact = f(Intensity) → MDR</div>
+                
+                <p><strong>Resilience-Adjusted Risk Impact:</strong></p>
+                <div class="formula-box">Resilience-Adjusted Impact = f(Intensity - Adaptation Offset - Societal Resilience) → Adjusted MDR</div>
+                
+                <p>As intensity of the hazard changes over time under different climate change scenarios for the target location, the MDR of a location changes over time as well. In addition to the SSP emission scenarios, we also support a wider range of scenario-based impact analysis including accelerated climate volatility.</p>
+
+                <h3>1.3 Intensity Adjustment Process</h3>
+                <p>The higher the local resilience, the higher the offset to the intensity of the hazard. As a result, a location with high resilience can experience large offsets to the intensity of the hazard, reducing its MDR proportionally according to the damage function.</p>
+                
+                <p>This process of intensity adjustment is applied to all 6 risk categories, with each risk being offset by specific adaptation measures. For example, the presence of flood barriers and a high capacity in local water storage and control can greatly reduce the damage of flooding; the strength of the building material plays a significant role in reducing wind damages.</p>
+
+                <h3>1.4 Societal Resilience Integration</h3>
+                <p>Climate resilience also includes intangible measures of societal resilience. Physical adaptations to risks and the robustness of the local community to shocks work in tandem to minimize the effect of natural hazards. Therefore, after adjusting for risk-specific adaptation features, we apply an additional offset to all risk categories to account for societal resilience.</p>
+                
+                <p>A location with strong societal resilience indicators, such as a high Human Development Index or high government efficiency, would benefit from additional intensity offset, further reducing the expected MDR.</p>
+                
+                <p><strong>Weighting Framework:</strong></p>
+                <ul class="bullet-list">
+                    <li><strong>70%</strong> — Physical Risk Exposure</li>
+                    <li><strong>15%</strong> — Local Adaptation Measures</li>
+                    <li><strong>15%</strong> — Societal Resilience Indicators</li>
+                </ul>
+            </div>
+
+            <div id="part-a-2">
+                <h2>2. Peril-Specific Risk Framework</h2>
+                <p>There are currently 6 risk categories (hazard types) in this framework. Each peril has specific risk features and associated adaptation measures that offset exposure intensity.</p>
+
+                <h3>2.1 Heat Stress</h3>
+                <table class="table-heat">
+                    <thead>
+                        <tr>
+                            <th>Risk Features</th>
+                            <th>Adaptation Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>CDD (Cooling Degree Days)</td><td>HEAT_ISLAND (Urban Heat Island Mitigation)</td></tr>
+                        <tr><td>HOTDAYS_ABV90P (Days >90th percentile)</td><td>BUILDING_DENSITY (Building Density Index)</td></tr>
+                        <tr><td>HOTDAYS105 (Days >40.5°C / 105°F)</td><td>URBAN_GREENERY (Urban Green Space Coverage)</td></tr>
+                        <tr><td>TMAX5DAY (5-day maximum temperature)</td><td></td></tr>
+                        <tr><td>MAX_TEMP (Annual maximum temperature)</td><td></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>2.2 Inland Flooding</h3>
+                <table class="table-flood">
+                    <thead>
+                        <tr>
+                            <th>Risk Features</th>
+                            <th>Adaptation Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MAX_CONS_WETDAYS (Max consecutive wet days)</td><td>POROSITY (Ground Permeability Index)</td></tr>
+                        <tr><td>MEAN_PR (Mean annual precipitation)</td><td>FLOOD_CONTROL (Flood Storage & Control Systems)</td></tr>
+                        <tr><td>PRDAYS_ABV95TH (Days >95th percentile precip)</td><td>FLOOD_DEFENSE (Flood Barriers & Infrastructure)</td></tr>
+                        <tr><td>FLD_ZONE_FRAC (Flood zone fraction)</td><td>DRAINAGE (Drainage Infrastructure Capacity)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>2.3 Coastal Flooding</h3>
+                <table class="table-coastal">
+                    <thead>
+                        <tr>
+                            <th>Risk Features</th>
+                            <th>Adaptation Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>INUN_0100 (1-in-100 year inundation)</td><td>FLOOD_CONTROL (Coastal Barriers)</td></tr>
+                        <tr><td>INUN_0250 (1-in-250 year inundation)</td><td>FLOOD_DEFENSE (Seawalls & Levees)</td></tr>
+                        <tr><td>INUN_1000 (1-in-1000 year inundation)</td><td>ELEVATION (Natural/Artificial Elevation)</td></tr>
+                        <tr><td>SLR_CHG (Sea level rise change)</td><td></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>2.4 Drought</h3>
+                <table class="table-drought">
+                    <thead>
+                        <tr>
+                            <th>Risk Features</th>
+                            <th>Adaptation Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MAX_CONS_DRYDAYS (Max consecutive dry days)</td><td>WATER_TREATMENT (Water Treatment Facilities)</td></tr>
+                        <tr><td>WS (Water Stress Index)</td><td>WATER_SUPPLY (Water Storage & Supply)</td></tr>
+                        <tr><td>SV (Seasonal Variability)</td><td>DESALINATION (Desalination Capacity)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>2.5 Hurricane Wind</h3>
+                <table class="table-hurricane">
+                    <thead>
+                        <tr>
+                            <th>Risk Features</th>
+                            <th>Adaptation Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>HU_MWS (Maximum Wind Speed)</td><td>BUILDING_STRENGTH (Building Material Strength)</td></tr>
+                        <tr><td>HU_CAT (Hurricane Category)</td><td>FLOOD_CONTROL (Storm Surge Control)</td></tr>
+                        <tr><td>HU_AF (Annual Frequency)</td><td>FLOOD_DEFENSE (Coastal Defenses)</td></tr>
+                        <tr><td>HU_RP (Return Period)</td><td>EMERGENCY_RESPONSE (Emergency Response Capacity)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>2.6 Wildfire</h3>
+                <table class="table-fire">
+                    <thead>
+                        <tr>
+                            <th>Risk Features</th>
+                            <th>Adaptation Measures</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MAX_CONS_DRYDAYS (Max consecutive dry days)</td><td>FIRE_RESPONSE (Fire Response Infrastructure)</td></tr>
+                        <tr><td>AVG_VC (Average Vegetation Cover)</td><td>FIRE_DEFENSE (Fire Defensible Space)</td></tr>
+                        <tr><td>FWI (Fire Weather Index)</td><td>FIRE_RESISTANT_MATERIALS (Building Materials)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-a-3">
+                <h2>3. Global Adaptation Layer</h2>
+                <p>The Global Adaptation Layer is a set of globally consistent, hyperlocal geospatial data layers on the adaptation capacity of any coordinate on earth, enabling "ground truth" analysis of climate resilience down to the neighborhood or asset-level.</p>
+                
+                <p>Climate change is already here and will only continue to escalate—making adaptation all the more essential. Against this backdrop, organizations are looking to deepen their understanding of adaptation capacity, in order to strengthen resilience against climate challenges. However, existing global climate adaptation datasets often lack sufficient resolution, typically offering only high-level societal resilience indicators such as income or education at city and county-levels. This in turn limits the ability of investors, corporations, and governments to gain the localized insights needed at the asset-level.</p>
+
+                <h3>3.1 Methodology</h3>
+                <p>The Global Climate Adaptation Layer aims to be a globally consistent, high-resolution climate adaptation dataset engineered from a diverse set of geospatial data sources that provide information on the built environment with up to 30 meters resolution for each type of climate hazard. The overall methodology can be broken down into four steps:</p>
+                
+                <ol class="num-list">
+                    <li><strong>Feature Definition:</strong> For each climate hazard, a thorough study on the best practices in hazard mitigation and adaptation is conducted. Then, we define the thematic areas that can be potentially quantified to explain the degree of adaptation.</li>
+                    <li><strong>Data Source Selection:</strong> Identify and select high-quality data sources that can support the defined adaptation themes.</li>
+                    <li><strong>Data Processing:</strong> Clean, process, and engineer raw data into structured thematic features with spatial indexes and statistical operations.</li>
+                    <li><strong>Aggregation:</strong> All adaptation features for a single hazard are aggregated to one distribution which is then used to adjust for the intensity of the hazard. A location that scores 100 in all constituent themes enjoys the highest possible offset for the relevant hazard.</li>
+                </ol>
+
+                <h3>3.2 Societal Resilience Indicators</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicator</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>LOC_GNI</strong></td><td>Downscaled 2022 Gross National Income within a 500m radius using satellite nightlight imagery</td></tr>
+                        <tr><td><strong>VUL_POP</strong></td><td>Share of population under 15 or over 65, reflecting dependency ratio and service needs</td></tr>
+                        <tr><td><strong>HDI</strong></td><td>Human Development Index score, capturing education, health, and income performance</td></tr>
+                        <tr><td><strong>GFCP</strong></td><td>Gross Fixed Capital Formation as a share of GDP, measuring investment in infrastructure, machinery, and assets</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-a-4">
+                <h2>4. Indexing Methodology</h2>
+                <p>ASCI provides both absolute hazard-specific scores and relative overall scores to enable comprehensive risk assessment and comparison.</p>
+
+                <h3>4.1 Two-Tier Scoring System</h3>
+                <p><strong>Hazard-Specific Scores (Absolute):</strong></p>
+                <p>Absolute risk profiles for any one type of risk for any given scenario and time period, on a scale of 0-100. Each score is assigned based on thresholds determined for each risk feature. The risk category thresholds are based on the Mean Damage Ratio (MDR) for the respective features.</p>
+                
+                <p><strong>Overall Scores (Relative):</strong></p>
+                <p>Global percentile scores that measure overall risk profile of a location relative to other locations, allowing users to compare across space.</p>
+
+                <h3>4.2 Risk Categories</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Score Range</th>
+                            <th>Category</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0-20</td><td>Very Low</td><td>Minimal climate risk exposure</td></tr>
+                        <tr><td>21-40</td><td>Low</td><td>Below average risk exposure</td></tr>
+                        <tr><td>41-60</td><td>Medium</td><td>Average risk exposure</td></tr>
+                        <tr><td>61-80</td><td>High</td><td>Above average risk exposure</td></tr>
+                        <tr><td>81-100</td><td>Very High</td><td>Severe climate risk exposure</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PART B -->
+        <section class="section" id="part-b">
+            <h1 class="part-title">Part B: Data Sources</h1>
+            <p>The foundation of ASCI's risk-resilience framework is the extensive collection of geospatial data layers engineered from first-party and third-party sources. From satellite observations, climate models to socio-economic data and text-based reports, we monitor a growing list of high-quality data sources and curate the best available data onto our platform.</p>
+            
+            <p>During this process, the data sources go through a stringent quality control and curation process whereby all data layers are aligned to a uniform spatial index and enhanced when necessary. These curated data layers ensure that the insights generated by ASCI are reliable and explainable everywhere in the world.</p>
+
+            <div id="part-b-1">
+                <h2>1. Database Factsheet</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Spatial Coverage</strong></td><td>Global</td></tr>
+                        <tr><td><strong>Temporal Range (Climate Projections)</strong></td><td>1950-2100</td></tr>
+                        <tr><td><strong>Supported Climate Scenarios</strong></td><td>SSP2-4.5, SSP3-7.0, SSP5-8.5, ASCI Acceleration</td></tr>
+                        <tr><td><strong>Highest Data Resolution</strong></td><td>30 meters</td></tr>
+                        <tr><td><strong>Number of Engineered Features</strong></td><td>154 features</td></tr>
+                        <tr><td><strong>Number of Curated Datapoints</strong></td><td>41 billion</td></tr>
+                        <tr><td><strong>Number of Data Sources</strong></td><td>85+ unique sources</td></tr>
+                        <tr><td><strong>Update Cycle</strong></td><td>Quarterly</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-b-2">
+                <h2>2. Data Quality Criteria</h2>
+                <p>When curating data sources, the target source must meet one or more criteria below to ensure their reliability:</p>
+                
+                <ol class="num-list">
+                    <li><strong>Peer-Reviewed:</strong> The data is published in academic journals that underwent a peer-review process. Example: Downscaled CMIP6 ensemble models from HighResMIP, published in Geoscientific Model Development.</li>
+                    <li><strong>Well-Documented:</strong> The data is published with clear explanation of methodologies and/or code repositories for third parties to reproduce the results. Example: OpenStreetMap with its comprehensive wiki documentation.</li>
+                    <li><strong>Well-Established:</strong> The data is published by reputable organizations and are widely used by the industry. Example: The IBTrACS Project by NOAA, ESA WorldCover, World Bank indicators.</li>
+                </ol>
+            </div>
+
+            <div id="part-b-3">
+                <h2>3. Risk Datasets</h2>
+                <p>The table below presents a partial selection of publicly accessible data sources integrated into ASCI's database:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dataset</th>
+                            <th>Source</th>
+                            <th>Temporal Coverage</th>
+                            <th>Resolution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Global CMIP6 Climate Projections</td><td>NASA NEX-GDDP-CMIP6</td><td>Daily: 1950-2100</td><td>0.25° (25km)</td></tr>
+                        <tr><td>Aqueduct 4.0 Water Risk</td><td>World Resources Institute</td><td>2014, 2030, 2050, 2080</td><td>450 meters</td></tr>
+                        <tr><td>Global Storm Surge Indicator</td><td>Copernicus Climate Service</td><td>2015, 2050</td><td>0.25° (25km)</td></tr>
+                        <tr><td>Global Mean Sea Level Change</td><td>IPCC AR6</td><td>2021-2100</td><td>1° (100km)</td></tr>
+                        <tr><td>IBTrACS Tropical Cyclones</td><td>NOAA</td><td>Daily: 1841-2024</td><td>0.1° (10km)</td></tr>
+                        <tr><td>Global Consensus Land Cover</td><td>EarthEnv</td><td>2014</td><td>900 meters</td></tr>
+                        <tr><td>FEMA Flood Hazard Layer</td><td>FEMA</td><td>2023</td><td>300 meters</td></tr>
+                        <tr><td>Global Damaging Hail Hazard</td><td>PANGAEA</td><td>Daily: 1979-2015</td><td>0.7° (70km)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-b-4">
+                <h2>4. Resilience Datasets</h2>
+                <table class="table-accent">
+                    <thead>
+                        <tr>
+                            <th>Dataset</th>
+                            <th>Source</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Points of Interest</td><td>OpenStreetMap</td><td>Flood, fire, and drought infrastructure including water treatment plants, fire stations, flood barriers</td></tr>
+                        <tr><td>Population</td><td>WorldPop</td><td>Estimated total number of people per grid-cell at 100m resolution</td></tr>
+                        <tr><td>Age & Sex Structure</td><td>WorldPop</td><td>Population broken down by sex and age groupings (0-1 years, 5-year increments to 80+)</td></tr>
+                        <tr><td>Night Light Intensity</td><td>Earth Observation Group</td><td>Annual global VIIRS nighttime lights V2.2 cloud-free median radiance grids</td></tr>
+                        <tr><td>Income Index</td><td>Global Data Lab</td><td>Log of Gross National Income (GNI) per capita in thousands of US$ (2011 PPP)</td></tr>
+                        <tr><td>Local Climate Zones</td><td>WUDAPT</td><td>Global map of Local Climate Zones for urban-scale environmental analysis</td></tr>
+                        <tr><td>ESA WorldCover</td><td>European Space Agency</td><td>10m resolution global land cover classification from Sentinel-1 and Sentinel-2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-b-5">
+                <h2>5. Scenario Coverage</h2>
+                <p><strong>CMIP6/IPCC AR6 Emission Scenarios:</strong></p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>SSP2-4.5</strong></td><td>Middle of the road: Moderate challenges to mitigation and adaptation. Global temperature rise of 2.1-3.5°C by 2100.</td></tr>
+                        <tr><td><strong>SSP3-7.0</strong></td><td>Regional rivalry: High challenges to mitigation and adaptation. Nationalism, regional conflicts, slow technological change. Temperature rise of 2.8-4.6°C by 2100.</td></tr>
+                        <tr><td><strong>SSP5-8.5</strong></td><td>Fossil-fueled development: High challenges to mitigation, low challenges to adaptation. Rapid economic growth, high energy demand. Temperature rise of 3.3-5.7°C by 2100.</td></tr>
+                        <tr><td><strong>ASCI Acceleration</strong></td><td>Proprietary stress-test scenario incorporating accelerated climate volatility, tipping point triggers, and compound event modeling.</td></tr>
+                    </tbody>
+                </table>
+
+                <p><strong>Time Periods:</strong></p>
+                <ul class="bullet-list">
+                    <li><strong>2025 (Current):</strong> Baseline reference period</li>
+                    <li><strong>2035 (Early Century):</strong> Near-term planning horizon (10 years)</li>
+                    <li><strong>2050 (Mid-Century):</strong> Medium-term strategic planning</li>
+                    <li><strong>2100 (End of Century):</strong> Long-term infrastructure and policy planning</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PART C -->
+        <section class="section" id="part-c">
+            <h1 class="part-title">Part C: Measuring Asset Resilience</h1>
+            <p>The modular methodology allows the computation of a pure Physical Risk Impact to serve as a baseline to understand how much offset resilience can have on a location. This method allows flexibility in designating the appropriate offsets for each risk category as each hazard is being offset by different local adaptation measures.</p>
+
+            <div id="part-c-1">
+                <h2>1. The Adaptation Gap Concept</h2>
+                <p>The methodology creates two sets of results: one with only Physical Risk Impact (serving as a baseline), and one adjusted with resilience (giving the Resilience-adjusted Risk Impact). This allows users to understand how effective the current measures are in offsetting climate risks.</p>
+                
+                <p>The difference between Physical Risk Score and Resilience-Adjusted Risk Score reveals the <strong>adaptation gap</strong>—the extent to which local adaptation measures are effectively mitigating climate risks, and conversely, where opportunities exist for improvement.</p>
+                
+                <div class="formula-box">Adaptation Gap = Physical Risk Score − Resilience-Adjusted Risk Score</div>
+
+                <h3>1.1 Key Metrics</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Absolute Gap</strong></td><td>Physical Risk Score minus Resilience-Adjusted Risk Score. A gap of 15 points indicates that local adaptation measures are reducing raw risk exposure by 15 points on the 0-100 scale.</td></tr>
+                        <tr><td><strong>Relative Effectiveness</strong></td><td>Percentage reduction in risk due to adaptation measures. Calculated as: (Absolute Gap / Physical Risk Score) × 100%. A 25% effectiveness means adaptation reduces a quarter of the baseline risk.</td></tr>
+                        <tr><td><strong>Adaptation Opportunity</strong></td><td>Potential for additional risk reduction through further adaptation investment. Calculated by comparing current resilience scores against best-in-class benchmarks for similar locations.</td></tr>
+                        <tr><td><strong>Resilience Score</strong></td><td>Composite score (0-100) aggregating all adaptation features and societal resilience indicators for a location, weighted by their effectiveness in offsetting specific hazards.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-c-2">
+                <h2>2. Resilience Score Calculation</h2>
+                <p>The Resilience-adjusted Risk score is derived by subtracting the aggregated "Resilience Score" from the Physical Climate Risk score. This adjustment is weighted, with 70% assigned to the physical risk and 30% to the resilience measures (15% for local adaptation measures, 15% for societal resilience), ensuring that both aspects are appropriately considered in the final assessment.</p>
+
+                <h3>2.1 Local Adaptation Score Components</h3>
+                <p>For each hazard type, specific adaptation features are aggregated:</p>
+                <ul class="bullet-list">
+                    <li><strong>Heat Stress:</strong> Urban heat island mitigation, building density, urban greenery coverage</li>
+                    <li><strong>Inland Flooding:</strong> Ground porosity, flood control systems, flood defense infrastructure, drainage capacity</li>
+                    <li><strong>Coastal Flooding:</strong> Coastal barriers, seawalls, natural/artificial elevation</li>
+                    <li><strong>Drought:</strong> Water treatment capacity, water storage & supply, desalination facilities</li>
+                    <li><strong>Hurricane:</strong> Building material strength, storm surge control, emergency response</li>
+                    <li><strong>Wildfire:</strong> Fire response infrastructure, defensible space, fire-resistant materials</li>
+                </ul>
+
+                <h3>2.2 Societal Resilience Score Components</h3>
+                <p>Societal resilience indicators are applied as a secondary offset across all hazard types:</p>
+                <ul class="bullet-list">
+                    <li><strong>Economic Capacity (LOC_GNI):</strong> Local gross national income indicates financial resources available for recovery and adaptation</li>
+                    <li><strong>Social Vulnerability (VUL_POP):</strong> Proportion of vulnerable populations (young and elderly) affects community resilience</li>
+                    <li><strong>Development Index (HDI):</strong> Education, health, and income performance indicates adaptive capacity</li>
+                    <li><strong>Investment Capacity (GFCP):</strong> Capital formation rates indicate ongoing infrastructure investment</li>
+                </ul>
+            </div>
+
+            <div id="part-c-3">
+                <h2>3. Practical Applications</h2>
+                
+                <h3>3.1 Investment Decision Support</h3>
+                <p>Asset managers can use the adaptation gap analysis to identify properties where targeted resilience investments would most effectively reduce risk exposure. A property with a large adaptation gap relative to peers may represent either higher risk or a significant improvement opportunity.</p>
+
+                <h3>3.2 Regulatory Compliance</h3>
+                <p>ASCI's Climate Risk and Resilience Index supports compliance with various regulatory frameworks, including the Task Force on Climate-Related Financial Disclosures (TCFD), International Sustainability Standards Board (ISSB) IFRS S2, EU Taxonomy Regulation, and the EU Corporate Sustainability Reporting Directive (CSRD). The platform provides standardized risk scores, adaptation assessments, and financial impact metrics, facilitating comprehensive and transparent climate-related disclosures.</p>
+
+                <div class="example-box">
+                    <h4>Example: Interpreting Adaptation Gap Results</h4>
+                    <p>Consider a commercial property in Miami, Florida:</p>
+                    <table>
+                        <tbody>
+                            <tr><td><strong>Physical Risk Score (Coastal Flooding)</strong></td><td>78 (High)</td></tr>
+                            <tr><td><strong>Resilience-Adjusted Risk Score</strong></td><td>62 (High)</td></tr>
+                            <tr><td><strong>Absolute Adaptation Gap</strong></td><td>16 points</td></tr>
+                            <tr><td><strong>Relative Effectiveness</strong></td><td>20.5%</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 15px;"><strong>Interpretation:</strong> Local flood defenses and societal resilience factors are reducing the effective coastal flooding risk by approximately 20%. However, the property remains in the High risk category. Further adaptation investments (e.g., property-level flood barriers, elevated equipment) could narrow this gap further.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART D -->
+        <section class="section" id="part-d">
+            <h1 class="part-title">Part D: Asset-Specific Vulnerability Framework</h1>
+            <p>To provide a forward-looking and financially relevant assessment of climate risk, ASCI uses a two-step methodology to quantify the nuances of climate's financial impacts on different asset types. This framework recognizes that identical climate exposure at a given location will have vastly different financial implications depending on the asset type—a data centre experiences heat stress very differently than a residential building or a seaport.</p>
+
+            <div id="part-d-1">
+                <h2>1. Two-Layer Architecture</h2>
+                
+                <h3>1.1 Layer 1: Location-Based Physical Risk</h3>
+                <p>First, we calculate a set of asset-agnostic metrics for a specific geographic location. These translate raw climate data (e.g., changes in temperature, precipitation) into standardized measures of baseline physical risk. This layer answers the question: <em>"What is the baseline climate exposure at this location?"</em></p>
+
+                <h3>1.2 Layer 2: Asset-Specific Vulnerability Adjustment</h3>
+                <p>Second, we adjust the baseline geographic risk using evidence-based Sensitivity Coefficients to reflect the unique vulnerabilities of a specific asset class. This layer answers the question: <em>"How does this specific asset (e.g., a data centre vs. a residential building) actually experience the baseline risk at this location?"</em></p>
+
+                <h3>1.3 Core Formula</h3>
+                <p>The relationship between these layers forms the core of our analysis:</p>
+                <div class="formula-box">Final_Impact_Asset = Baseline_Impact_Geo × f(Sensitivity_Coefficient)</div>
+            </div>
+
+            <div id="part-d-2">
+                <h2>2. Sensitivity Coefficients</h2>
+                <p>Each asset class has unique sensitivity coefficients that modify how baseline climate risks translate into financial impacts. These coefficients are derived from empirical research, engineering studies, and industry data. The coefficients adjust baseline geographic metrics across multiple dimensions:</p>
+                
+                <ul class="bullet-list">
+                    <li><strong>Thermal Sensitivity:</strong> How temperature changes affect operations, equipment, and energy demand</li>
+                    <li><strong>Water Sensitivity:</strong> Dependence on water for cooling, processing, or operations</li>
+                    <li><strong>Physical Vulnerability:</strong> Susceptibility to wind, flooding, and structural damage</li>
+                    <li><strong>Operational Continuity:</strong> Impact of weather events on business operations and supply chains</li>
+                </ul>
+            </div>
+
+            <div id="part-d-3">
+                <h2>3. Case Study: Data Centre Climate Risk Analysis</h2>
+                <p>Data centres represent one of the most climate-sensitive asset classes due to their <strong>extreme cooling requirements</strong>, <strong>24/7 operational demands</strong>, <strong>significant water consumption</strong>, and <strong>critical uptime requirements</strong>. This makes them an ideal example to illustrate the Asset-Specific Vulnerability Framework.</p>
+
+                <h3>3.1 Why Data Centres Are Uniquely Climate-Sensitive</h3>
+                
+                <div class="callout">
+                    <div class="callout-title">Cooling Demand</div>
+                    <p>Data centres generate enormous amounts of heat from servers, storage, and networking equipment. Cooling can consume 30-40% of total data centre energy demand. As ambient temperatures rise, cooling systems must work harder, driving up both energy consumption and water usage. The relationship between temperature and cooling demand is non-linear—each additional degree of warming requires disproportionately more cooling energy.</p>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">Water Consumption</div>
+                    <p>Large data centres can consume up to 5 million gallons of water per day—equivalent to the daily water use of a town of 10,000-50,000 people. Water is used primarily in evaporative cooling systems (cooling towers) and for humidity control. In hotter climates, water consumption increases significantly. Water stress and drought conditions directly threaten operational continuity.</p>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">Uptime Requirements</div>
+                    <p>Data centres typically guarantee 99.99%+ uptime (less than 52 minutes of downtime per year). Climate-related outages—whether from overheating, flooding, or power grid failures—can result in massive financial penalties, customer attrition, and reputational damage. Service Level Agreement (SLA) breaches can cost millions per hour.</p>
+                </div>
+
+                <h3>3.2 Data Centre Sensitivity Coefficients</h3>
+                <p>The following table shows illustrative sensitivity coefficients for data centres compared to baseline (1.0):</p>
+                
+                <table class="table-datacenter">
+                    <thead>
+                        <tr>
+                            <th>Financial Metric</th>
+                            <th>Coefficient</th>
+                            <th>Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Utility Demand (Cooling)</td><td style="text-align: center;"><strong>2.5x</strong></td><td>Extreme cooling sensitivity</td></tr>
+                        <tr><td>Utility Demand (Heating)</td><td style="text-align: center;">0.3x</td><td>Heat generated internally</td></tr>
+                        <tr><td>Insurance (Flood)</td><td style="text-align: center;"><strong>1.8x</strong></td><td>High-value equipment density</td></tr>
+                        <tr><td>Insurance (Fire)</td><td style="text-align: center;">1.5x</td><td>Fire suppression complexity</td></tr>
+                        <tr><td>Maintenance Cost</td><td style="text-align: center;">1.4x</td><td>HVAC system intensity</td></tr>
+                        <tr><td>Operational Downtime</td><td style="text-align: center;"><strong>3.0x</strong></td><td>SLA penalties, critical services</td></tr>
+                        <tr><td>Efficiency Loss (Heat)</td><td style="text-align: center;"><strong>2.0x</strong></td><td>Server throttling at high temps</td></tr>
+                        <tr><td>Water Stress Impact</td><td style="text-align: center;"><strong>2.5x</strong></td><td>Evaporative cooling dependency</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>3.3 Heat Stress Impact on Data Centres</h3>
+                <p><strong>Key Climate Features:</strong></p>
+                <ul class="bullet-list">
+                    <li><strong>ΔCDD (Cooling Degree Days):</strong> Each additional CDD increases cooling energy demand non-linearly</li>
+                    <li><strong>ΔHigh_Heat_Days (Days >35°C):</strong> Server throttling may occur, reducing computational capacity</li>
+                    <li><strong>TMAX5DAY (5-day max temperature):</strong> Extended heat waves stress cooling systems beyond design capacity</li>
+                </ul>
+
+                <p><strong>Cooling Energy Calculation:</strong></p>
+                <p>Data centre cooling demand is calculated using Cooling Degree Days (CDD) as a proxy, with the relationship derived from published literature:</p>
+                
+                <div class="formula-box small">Cooling Energy (kWh/m²) = CDD × 0.0193 - 2.913 &nbsp;(for locations with CDD > 200)</div>
+                <div class="formula-box small">Cooling Energy (kWh/m²) = CDD × 0.09 + 2.8 &nbsp;(for all locations)</div>
+                
+                <p>For data centres, these baseline equations are multiplied by the 2.5x sensitivity coefficient to account for the intensive 24/7 cooling requirements and higher heat loads per square meter compared to standard commercial buildings.</p>
+
+                <h3>3.4 Water Stress Impact on Data Centres</h3>
+                <p><strong>Water Usage Effectiveness (WUE):</strong></p>
+                <p>WUE measures water efficiency in data centres, expressed as litres per kilowatt-hour (L/kWh):</p>
+                
+                <div class="formula-box">WUE = Annual Site Water Usage (litres) / IT Equipment Annual Energy Use (kWh)</div>
+                
+                <p>Industry benchmarks:</p>
+                <ul class="bullet-list">
+                    <li><strong>Ideal WUE:</strong> 0 (air-cooled only, but higher PUE)</li>
+                    <li><strong>Average WUE:</strong> 1.9 L/kWh</li>
+                    <li><strong>Evaporative cooling WUE:</strong> 0.5-2.5 L/kWh depending on climate</li>
+                </ul>
+
+                <div class="callout warning">
+                    <div class="callout-title">Critical Insight</div>
+                    <p>There is a fundamental trade-off between water efficiency (WUE) and energy efficiency (PUE). In water-stressed regions, data centres may need to shift to air cooling, which increases energy consumption by 20-25%. ASCI's framework models this trade-off explicitly.</p>
+                </div>
+
+                <h3>3.5 Example: Data Centre in Phoenix, Arizona</h3>
+                <p>Consider a 50MW data centre located in Phoenix, Arizona—a region with high heat stress and significant water scarcity:</p>
+                
+                <table class="table-datacenter">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Baseline Heat Stress Score (2025)</td><td>72 (High)</td></tr>
+                        <tr><td>Projected Heat Stress Score (2050, SSP3-7.0)</td><td>86 (Very High)</td></tr>
+                        <tr><td>Water Stress Score (2025)</td><td>85 (Extremely High)</td></tr>
+                        <tr><td>Projected ΔCDD (2025→2050)</td><td>+340 CDD (+18%)</td></tr>
+                        <tr><td>Projected ΔHigh_Heat_Days (2025→2050)</td><td>+28 days above 40°C</td></tr>
+                    </tbody>
+                </table>
+
+                <p><strong>Financial Impact Projections (Annual):</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Projected Change by 2050</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Cooling Energy Cost Increase</td><td>+$2.1M/year (accounting for 2.5x coefficient)</td></tr>
+                        <tr><td>Water Cost Increase (if evaporative)</td><td>+$480K/year (water price × consumption increase)</td></tr>
+                        <tr><td>Insurance Premium Increase</td><td>+$890K/year (1.8x flood, 1.5x fire coefficients)</td></tr>
+                        <tr><td>Estimated Downtime Risk</td><td>+4.2 hours/year (from heat-related events)</td></tr>
+                        <tr><td>Recommended CapEx (Adaptation)</td><td>$8.5M (liquid cooling, backup water, resilience)</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="callout success">
+                    <div class="callout-title">Strategic Recommendation</div>
+                    <p>Given the high heat and water stress, this data centre should consider transitioning from evaporative cooling to hybrid air/liquid cooling systems. While this increases PUE from 1.2 to approximately 1.35, it eliminates water dependency and provides operational resilience against drought conditions. The $8.5M CapEx investment has an estimated payback period of 4.2 years based on avoided operational cost increases and reduced downtime risk.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART E -->
+        <section class="section" id="part-e">
+            <h1 class="part-title">Part E: Financial Impact Analysis</h1>
+            <p>ASCI's Financial Impact Analytics models climate impacts on key drivers of cashflow and asset value. Unlike traditional climate risk metrics that focus solely on physical damage, our bottom-up approach quantifies impacts across revenue, operational expenses (OpEx), capital expenditure (CapEx), and discount rate dimensions—enabling integration into standard financial models including Discounted Cash Flow (DCF) analysis.</p>
+
+            <div id="part-e-1">
+                <h2>1. Insurance Premium Impact</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>The insurance cost component calculates the expected annual increase in flood and fire insurance premiums to help asset managers price in future increases today.</p>
+                
+                <p><strong>Methodology:</strong></p>
+                <p>As the frequency and intensity of acute climate hazards increase, the expected damage (Mean Damage Ratio) increases over time, leading to an increase in an insurer's loss ratio (premiums earned that an insurance company pays out in claims and expenses). This increased loss ratio is translated into higher premiums borne by customers.</p>
+                
+                <p><strong>Formula:</strong></p>
+                <div class="formula-box">P<sub>t</sub> = P<sub>0</sub> × (L × MDR<sub>t</sub> / MDR<sub>0</sub>)</div>
+                
+                <p>Where:</p>
+                <ul class="bullet-list">
+                    <li><strong>P<sub>t</sub></strong> = Projected premium in future period t</li>
+                    <li><strong>P<sub>0</sub></strong> = Current premium</li>
+                    <li><strong>L</strong> = Average Loss Ratio of insurance underwriters (assumed 70% based on NAIC 10-year average)</li>
+                    <li><strong>MDR<sub>t</sub></strong> = Projected Mean Damage Ratio in period t</li>
+                    <li><strong>MDR<sub>0</sub></strong> = Current Mean Damage Ratio</li>
+                </ul>
+
+                <p><strong>Contributing Features:</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Δfire_impact</strong></td><td>Change in financial risk from wildfire between 2050 and 2025. Directly models increased risk driving fire insurance premiums.</td></tr>
+                        <tr><td><strong>Δinland_impact</strong></td><td>Change in financial risk from inland flooding between 2050 and 2025. Directly models increased risk driving flood insurance premiums.</td></tr>
+                        <tr><td><strong>Δcoastal_impact</strong></td><td>Change in financial risk from coastal flooding between 2050 and 2025. Models storm surge and sea-level rise impacts on premiums.</td></tr>
+                    </tbody>
+                </table>
+
+                <p><strong>Practical Note:</strong> To avoid pricing in short-term fluctuations due to climate prediction volatility, we use a 25-year interval and apply the method to wildfire, coastal flooding, and inland flooding to obtain the annualized rate of increase for fire and flood insurance.</p>
+            </div>
+
+            <div id="part-e-2">
+                <h2>2. Insurability Risk</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>In certain high-risk locations, the probability and severity of climate-related damages may become so extreme that the risk is technically or economically uninsurable. This metric provides a binary flag to identify such locations.</p>
+                
+                <p><strong>Methodology:</strong></p>
+                <p>A location is flagged as potentially uninsurable if its future risk score exceeds the 99th percentile of the current risk distribution—meaning it would be an extreme outlier in today's market:</p>
+                
+                <div class="formula-box">Uninsurable = 1 if OVERALL_IMPACT_2050 > P99(OVERALL_IMPACT_2025)</div>
+                
+                <p><strong>Interpretation:</strong></p>
+                <p>Properties flagged as potentially uninsurable face significant risks: inability to obtain coverage, prohibitively expensive premiums, or the need to self-insure through captives. This flag is critical for long-term investment planning and regulatory disclosures.</p>
+            </div>
+
+            <div id="part-e-3">
+                <h2>3. Utility Demand Impact</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>The utility demand component estimates the expected annual change in heating and cooling costs using projected changes in Cooling Degree Days (CDD) and Heating Degree Days (HDD).</p>
+
+                <h3>3.1 Cooling Demand Calculation</h3>
+                <p>Cooling Degree Days (CDD) measure the demand for energy to cool buildings to a comfortable temperature. We use two equations with the maximum value taken:</p>
+                
+                <div class="formula-box small">Equation 1 (CDD > 200): Cooling Energy (kWh/m²) = CDD × 0.0193 - 2.913</div>
+                <div class="formula-box small">Equation 2 (All locations): Cooling Energy (kWh/m²) = CDD × 0.09 + 2.8</div>
+                
+                <p><em>Reference: De Rosa, Mattia, et al. "Heating and cooling building energy demand evaluation; a simplified model and a modified degree days approach." Applied Energy 128 (2014): 217-229.</em></p>
+
+                <h3>3.2 Heating Demand Calculation</h3>
+                <p>Heating Degree Days (HDD) measure demand for heating energy. Studies show HDDs will decrease with global warming, reducing heating demand:</p>
+                
+                <div class="formula-box">Heating Energy (kWh/m²) = HDD × 0.042 - 21.8</div>
+
+                <h3>3.3 Net Impact Calculation</h3>
+                <p>The annual change in utility costs is calculated by comparing the percentage increase (or decrease) between the cooling/heating demand of the baseline year (2025) and the future year (2050):</p>
+                
+                <div class="formula-box small">Utility_Rate_Total = ((CDD_2050 - CDD_2025) / CDD_2025) × C_cooling + ((HDD_2050 - HDD_2025) / HDD_2025) × C_heating</div>
+            </div>
+
+            <div id="part-e-4">
+                <h2>4. Maintenance Cost Increase</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>Climate change accelerates the wear and tear on physical assets. This metric focuses on the cumulative stress from chronic climate conditions—prolonged heat, persistent humidity, and total annual rainfall—which drives increased routine maintenance.</p>
+                
+                <p><strong>Formula:</strong></p>
+                <div class="formula-box">Maint_Increase = Σ(C<sub>i</sub> × ΔFeature<sub>i</sub>)</div>
+                
+                <p>Which translates to:</p>
+                <div class="formula-box small">Maint_Increase = (C_heat × ΔDays>35°C) + (C_humidity × ΔHigh_Humidity_Days) + (C_precip × ΔTotal_Annual_Precip) + (C_wind × ΔHigh_Wind_Days) + (C_freeze × ΔFreezeThaw)</div>
+
+                <p><strong>Contributing Features and Coefficients:</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Description & Rationale</th>
+                            <th>Coefficient</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>ΔDays>35°C</strong></td><td>Change in hot days. Heat strains HVAC systems and degrades roofing/sealants.</td><td>0.2% per day</td></tr>
+                        <tr><td><strong>ΔHigh_Humidity_Days</strong></td><td>Change in days with humidity >70%. Accelerates corrosion and mold growth.</td><td>0.1% per day</td></tr>
+                        <tr><td><strong>ΔTotal_Annual_Precip</strong></td><td>Change in annual precipitation. Overloads drainage and weathers surfaces.</td><td>0.5% per 100mm</td></tr>
+                        <tr><td><strong>ΔHigh_Wind_Days</strong></td><td>Change in days with wind >40 km/h. Causes mechanical fatigue and debris damage.</td><td>0.4% per day</td></tr>
+                        <tr><td><strong>ΔFreezeThaw</strong></td><td>Change in freeze-thaw cycles. Water expansion destroys concrete and asphalt.</td><td>0.3% per cycle</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-e-5">
+                <h2>5. Operational Downtime</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>Operational downtime is driven by increased frequency of acute hazard events that force temporary slowdown or complete shutdown of operations. This metric estimates the increase in downtime days per year.</p>
+                
+                <p><strong>Formula:</strong></p>
+                <div class="formula-box">ΔDowntime_total = Σ(ΔHazard_Metric<sub>i</sub>)</div>
+
+                <p><strong>Contributing Features:</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Description & Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>ΔHotdays40C</strong></td><td>Change in days above 40°C. Outdoor labour hours are greatly reduced; some operations must halt.</td></tr>
+                        <tr><td><strong>ΔHeavy_Precip_Days</strong></td><td>Change in days where precipitation exceeds 95th percentile. Causes localized flooding, disrupting logistics and site safety.</td></tr>
+                        <tr><td><strong>ΔHigh_Wind_Days</strong></td><td>Change in extreme wind event days. Disrupts outdoor work, crane operations, and logistics.</td></tr>
+                        <tr><td><strong>ΔDry_Spell_Days</strong></td><td>Change in days within prolonged dry spells (14+ consecutive days with <1mm rain). Can lead to water use restrictions.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-e-6">
+                <h2>6. Operational Efficiency & Workforce Productivity</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>Certain climate hazards do not cause shutdowns but directly reduce the efficiency or maximum output of productive assets. This metric quantifies that percentage loss.</p>
+
+                <p><strong>Contributing Features:</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Description & Impact Mechanism</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>ΔCDD</strong></td><td>Change in Cooling Degree Days. Increased cooling demand puts direct energy load on cooling systems, reducing net efficiency of some assets.</td></tr>
+                        <tr><td><strong>ΔHigh_Heat_Days</strong></td><td>Change in days with Tmax >35°C. Extreme heat reduces human labor productivity due to health risks and mandated work/rest cycles (OSHA guidelines).</td></tr>
+                        <tr><td><strong>ΔDry_Spell_Days</strong></td><td>Change in prolonged dry spell days. Water scarcity can force capacity reductions for water-reliant assets (data centres, power plants, manufacturing).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="part-e-7">
+                <h2>7. Retrofit Recommendation (CapEx)</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>Remediation measures are crucial to mitigate increasing climate risks. This metric provides general guidelines on retrofit expenditure required for assets to adapt, denominated as percentage of annual net income.</p>
+                
+                <p><strong>Methodology:</strong></p>
+                <p>For each relevant climate risk category (Heat Stress, Flood, Fire), we calculate the difference in Mean Damage Ratio between 2025 and 2050, then translate this to estimated CapEx using an exponential scale of 0-10%:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Risk Damage Δ%</th>
+                            <th>CapEx %</th>
+                            <th>Example Retrofits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>&lt;10%</td><td>1%</td><td>Minor upgrades, improved seals, enhanced monitoring systems</td></tr>
+                        <tr><td>10-30%</td><td>3%</td><td>HVAC system upgrades, improved site drainage, backup generators</td></tr>
+                        <tr><td>30-50%</td><td>5%</td><td>Major HVAC overhaul, flood barriers, fire-resistant materials</td></tr>
+                        <tr><td>&gt;50%</td><td>10%</td><td>Major structural reinforcement, flood walls, potential relocation</td></tr>
+                    </tbody>
+                </table>
+                
+                <p><strong>Note:</strong> If an asset is exposed to multiple risk categories, the additional CapEx for each risk is summed and can exceed 10%. ASCI analysis of 1 million global assets shows 50% experience additional CapEx below 3.2%, while highly exposed assets require up to 14% additional CapEx investment.</p>
+            </div>
+
+            <div id="part-e-8">
+                <h2>8. Climate Discount Rate</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>Similar to green discounts that factor in potential stranded asset risk, the climate discount rate is a long-term discount rate adjustment that factors in uncertainties from climate risk. It provides a relative metric for adjusting asset valuations.</p>
+                
+                <p><strong>Methodology:</strong></p>
+                <p>The climate discount rate is calculated by projecting the overall risk profile (total MDR from all 6 climate risk categories) on a global scale. The maximum possible discount rate varies by time period:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time Period</th>
+                            <th>Max Climate Discount</th>
+                            <th>Typical Application</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Before 2035</td><td>75 basis points (0.75%)</td><td>Assets with <10 year hold</td></tr>
+                        <tr><td>Before 2050</td><td>125 basis points (1.25%)</td><td>Medium-term infrastructure</td></tr>
+                        <tr><td>Before 2100</td><td>200 basis points (2.0%)</td><td>Long-term infrastructure</td></tr>
+                    </tbody>
+                </table>
+                
+                <p><strong>Interpretation:</strong> Most locations experience minimal correction (the distribution is heavily right-skewed), while locations in highly risky areas show significant tail risks requiring material discount rate adjustments.</p>
+            </div>
+
+            <div id="part-e-9">
+                <h2>9. Average Annual Loss & Climate-Adjusted Valuation</h2>
+                <p><strong>Purpose:</strong></p>
+                <p>All the metrics above can be incorporated into standard financial frameworks, including Discounted Cash Flow (DCF) models for climate-adjusted valuation.</p>
+                
+                <p><strong>Average Annual Loss (AAL):</strong></p>
+                <p>The AAL is calculated by taking the annualized changes in NPV from the climate-adjusted valuation. It represents the expected annual financial impact of climate change on an asset's value.</p>
+                
+                <p><strong>Integration into DCF Models:</strong></p>
+                <p>ASCI's financial metrics integrate directly into DCF analysis through:</p>
+                <ol class="num-list">
+                    <li><strong>Revenue Adjustments:</strong> Apply efficiency loss and downtime metrics to revenue projections</li>
+                    <li><strong>OpEx Adjustments:</strong> Add insurance, utility, and maintenance cost increases to operating expenses</li>
+                    <li><strong>CapEx Modeling:</strong> Include retrofit recommendations in capital expenditure plans</li>
+                    <li><strong>Discount Rate:</strong> Apply climate discount rate to reflect long-term uncertainty</li>
+                </ol>
+
+                <div class="example-box">
+                    <h4>Example: Climate-Adjusted DCF</h4>
+                    <p>Consider a commercial office building with the following baseline assumptions:</p>
+                    <table>
+                        <tbody>
+                            <tr><td><strong>Baseline NOI (Net Operating Income)</strong></td><td>$5,000,000/year</td></tr>
+                            <tr><td><strong>Traditional Cap Rate</strong></td><td>6.0%</td></tr>
+                            <tr><td><strong>Traditional Valuation</strong></td><td>$83,333,333</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <p style="margin-top: 20px;"><strong>ASCI Climate Adjustments (to 2050):</strong></p>
+                    <table>
+                        <tbody>
+                            <tr><td>Insurance Premium Increase</td><td>+$75,000/year</td></tr>
+                            <tr><td>Utility Cost Increase</td><td>+$120,000/year</td></tr>
+                            <tr><td>Maintenance Cost Increase</td><td>+$45,000/year</td></tr>
+                            <tr><td>Climate Discount Rate Add-on</td><td>+50 basis points</td></tr>
+                            <tr><td><strong>Adjusted NOI</strong></td><td><strong>$4,760,000/year</strong></td></tr>
+                            <tr><td><strong>Climate-Adjusted Cap Rate</strong></td><td><strong>6.5%</strong></td></tr>
+                            <tr><td><strong>Climate-Adjusted Valuation</strong></td><td><strong>$73,230,769</strong></td></tr>
+                            <tr style="background: #fff3cd;"><td><strong>Climate Value at Risk</strong></td><td><strong>-$10,102,564 (-12.1%)</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CITATIONS -->
+        <section class="section" id="citations">
+            <h1 class="part-title">Citations & References</h1>
+            <p>ASCI's Climate Risk and Resilience Index is built upon peer-reviewed scientific literature, established climate models, and authoritative geospatial datasets. Below are the key references underpinning our methodology.</p>
+
+            <h2>Climate Models & Projections</h2>
+            <p class="citation">Eyring, V., Bony, S., Meehl, G. A., et al. (2016). Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) Experimental Design and Organization. <em>Geoscientific Model Development</em>, 9(5), 1937–1958. https://doi.org/10.5194/gmd-9-1937-2016</p>
+            <p class="citation">O'Neill, B. C., et al. (2014). A New Scenario Framework for Climate Change Research: The Concept of Shared Socioeconomic Pathways. <em>Climatic Change</em>, 122(3), 387–400. https://doi.org/10.1007/s10584-013-0905-2</p>
+            <p class="citation">Thrasher, B., Wang, W., Michaelis, A. et al. (2022). NASA Global Daily Downscaled Projections, CMIP6. <em>Scientific Data</em>, 9, 262. https://doi.org/10.1038/s41597-022-01393-4</p>
+
+            <h2>Water Risk & Hydrology</h2>
+            <p class="citation">Kuzma, S., et al. (2023). Aqueduct 4.0: Updated Decision-Relevant Global Water Risk Indicators. <em>World Resources Institute</em>. https://www.wri.org/research/aqueduct-40-updated-decision-relevant-global-water-risk-indicators</p>
+            <p class="citation">Muis, S., et al. (2023). Global Projections of Storm Surges Using High-Resolution CMIP6 Climate Models. <em>Earth's Future</em>, 11(9), e2023EF003479. https://doi.org/10.1029/2023EF003479</p>
+
+            <h2>Hurricane & Tropical Cyclone Data</h2>
+            <p class="citation">Knapp, K. R., et al. (2010). The International Best Track Archive for Climate Stewardship (IBTrACS). <em>Bulletin of the American Meteorological Society</em>, 91(3), 363–376. https://doi.org/10.1175/2009BAMS2755.1</p>
+
+            <h2>Land Cover & Urban Environment</h2>
+            <p class="citation">Tuanmu, M.-N., & Jetz, W. (2014). A Global 1-km Consensus Land-Cover Product for Biodiversity and Ecosystem Modelling. <em>Global Ecology and Biogeography</em>, 23(9), 1031–1045. https://doi.org/10.1111/geb.12182</p>
+            <p class="citation">Stewart, I. D., & Oke, T. R. (2012). Local Climate Zones for Urban Temperature Studies. <em>Bulletin of the American Meteorological Society</em>, 93(12), 1879–1900. https://doi.org/10.1175/bams-d-11-00019.1</p>
+
+            <h2>Population & Socioeconomic Data</h2>
+            <p class="citation">Tatem, A. J. (2017). WorldPop, Open Data for Spatial Demography. <em>Scientific Data</em>, 4, 170004. https://doi.org/10.1038/sdata.2017.4</p>
+            <p class="citation">United Nations Development Programme. (2024). Human Development Index (HDI). <em>Human Development Reports</em>. https://hdr.undp.org</p>
+
+            <h2>Financial Impact & Building Energy</h2>
+            <p class="citation">De Rosa, M., et al. (2014). Heating and Cooling Building Energy Demand Evaluation; A Simplified Model and a Modified Degree Days Approach. <em>Applied Energy</em>, 128, 217–229. https://doi.org/10.1016/j.apenergy.2014.04.067</p>
+            <p class="citation">National Association of Insurance Commissioners (NAIC). (2024). Property and Casualty Insurance Industry Report. <em>NAIC Publications</em>. https://content.naic.org</p>
+
+            <h2>Data Centre Specific Research</h2>
+            <p class="citation">World Economic Forum. (2025). The $3.3 Trillion Question: Can Data Centres Take the Heat? <em>WEF Reports</em>. https://www.weforum.org</p>
+            <p class="citation">Mytton, D. (2021). Data Centre Water Consumption. <em>npj Clean Water</em>, 4, Article 11. https://doi.org/10.1038/s41545-021-00101-w</p>
+            <p class="citation">U.S. Department of Energy, FEMP. (2024). Cooling Water Efficiency Opportunities for Federal Data Centers. <em>DOE Publications</em>. https://www.energy.gov/femp</p>
+
+            <h2>Regulatory Frameworks</h2>
+            <p class="citation">Task Force on Climate-related Financial Disclosures. (2017). Recommendations of the TCFD. <em>Financial Stability Board</em>. https://www.fsb-tcfd.org</p>
+            <p class="citation">International Sustainability Standards Board. (2023). IFRS S2 Climate-related Disclosures. <em>IFRS Foundation</em>. https://www.ifrs.org</p>
+            <p class="citation">European Commission. (2020). EU Taxonomy Regulation (Regulation (EU) 2020/852). <em>Official Journal of the European Union</em>. https://eur-lex.europa.eu</p>
+        </section>
+    </div>
+
+    <footer class="doc-footer">
+        <h3>About ASCI</h3>
+        <p>Applied Science Innovations (ASCI) is a leading geospatial analytics company that builds real-time intelligence platforms using satellite data, Physics-Informed Neural Networks (PINNs), automated InSAR processing, ground truth sensor networks, AI weather forecasting, and computational fluid dynamics simulation.</p>
+        <p style="margin-top: 20px;"><strong>www.asci.com | info@asci.com</strong></p>
+        <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.7;">© 2025 Applied Science Innovations (ASCI). All rights reserved.</p>
+    </footer>
+</body>
+</html>
